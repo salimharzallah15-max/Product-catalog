@@ -2,9 +2,9 @@ name: CI/CD Pipeline - ProductCatalog API
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
 
 jobs:
   unit-tests:
@@ -31,3 +31,4 @@ jobs:
           dotnet test tests/ProductCatalog.Tests/ProductCatalog.Tests.csproj
           --filter "FullyQualifiedName~ProductUnitTests"
           --configuration Release
+          --logger "console; verbosity=detailed"
