@@ -63,7 +63,7 @@ public class ProductUnitTests : IClassFixture<WebApplicationFactory<Program>>
     {
         var client = _factory.CreateClient();
 
-        var postResponse = await client.PostAsJsonAsync("/api/create-product", new Product { Name = "Ecran 27 pouces", Price = 250.00m });
+        var postResponse = await client.PostAsJsonAsync("/api/create-product", new Product { Name = "Souris sans fil", Price = 250.00m });
         postResponse.EnsureSuccessStatusCode();
 
         var response = await client.GetAsync("/api/get-all-products");
@@ -72,6 +72,6 @@ public class ProductUnitTests : IClassFixture<WebApplicationFactory<Program>>
         var products = await response.Content.ReadFromJsonAsync<List<Product>>();
         Assert.NotNull(products);
         Assert.NotEmpty(products);
-        Assert.Contains(products, p => p.Name == "Ecran 27 pouces");
+        Assert.Contains(products, p => p.Name == "Souris sans fil");
     }
 }
