@@ -32,6 +32,23 @@ jobs:
           --filter "FullyQualifiedName~ProductUnitTests"
           --configuration Release
           --logger "console;verbosity=detailed"
+          --logger "trx;LogFileName=UnitResults.trx"
+          --results-directory ./TestResults/UnitTests
+
+      - name: Upload Unit Tests Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-results
+          path: ./TestResults/UnitTests/*.trx
+
+      - name: Publish Test Summary
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: 'Unit Tests Report'
+          path: './TestResults/UnitTests/**/*.trx'
+          reporter: 'dotnet-trx'
 
   integration-tests:
     name: Integration Tests (SQL Server)
@@ -76,3 +93,20 @@ jobs:
           --configuration Release
           --no-build
           --logger "console;verbosity=detailed"
+          --logger "trx;LogFileName=IntegrationResults.trx"
+          --results-directory ./TestResults/IntegrationTests
+
+      - name: Upload Integration Tests TRX
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-test-results
+          path: ./TestResults/IntegrationTests/*.trx
+
+      - name: Publish Test Summary
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: 'Integration Tests Report'
+          path: './TestResults/IntegrationTests/**/*.trx'
+          reporter: 'dotnet-trx'
